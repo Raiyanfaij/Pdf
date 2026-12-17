@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PageWriter</title><meta name="theme-color" content="#1d4e89">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/print.css" media="print">
+<style id="pageRule"></style></head><body>
+<header><input id="title" value="Untitled" aria-label="Document name">
+<button data-act="undo" aria-label="Undo">↶</button><button data-act="redo" aria-label="Redo">↷</button></header>
+<main id="desk"><div id="paper"><div id="sheets"></div><div id="editor" contenteditable="true" dir="auto"><p><br></p></div></div></main>
+<footer><div id="status"></div>
+<div class="panel on" id="home">
+<select data-val="formatBlock"><option value="p">Normal</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option></select>
+<select data-val="fontName"><option>Noto Serif</option><option>Noto Sans Bengali</option><option>Noto Serif Bengali</option><option>Noto Naskh Arabic</option><option>Arial</option><option>Times New Roman</option><option>Courier New</option></select>
+<select id="size"></select>
+<button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="strikeThrough"><s>S</s></button>
+<label>A<input type="color" data-val="foreColor"></label><label>Mark<input type="color" data-val="hiliteColor" value="#fff176"></label>
+<button data-cmd="justifyLeft">Left</button><button data-cmd="justifyCenter">Center</button><button data-cmd="justifyRight">Right</button><button data-cmd="justifyFull">Justify</button>
+<button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button><button data-cmd="outdent">⇤</button><button data-cmd="indent">⇥</button>
+<select id="spacing"><option value="">Spacing</option><option>1</option><option>1.15</option><option>1.5</option><option>2</option></select>
+<button data-cmd="removeFormat">Clear</button></div>
+<div class="panel" id="insert"><button data-act="table">Table</button><button data-act="addRow">+ Row</button><button data-act="addCol">+ Column</button><button data-act="delRow">− Row</button><button data-act="delCol">− Column</button><button data-act="delTable">Delete table</button><button data-act="image">Image</button><button data-act="break">New page</button><button data-act="find">Find & replace</button></div>
+<div class="panel" id="layout"><select id="paperSize"><option>A4</option><option>A5</option><option>Letter</option><option>Legal</option></select><select id="orient"><option value="p">Portrait</option><option value="l">Landscape</option></select>
+<span id="margins">Margins (mm): </span><select id="zoom"><option value="fit">Fit width</option><option value="0.75">75%</option><option value="1">100%</option></select></div>
+<div class="panel" id="file"><button data-act="new">New</button><button data-act="open">Open</button><button data-act="save">Save project</button><button data-act="pdf">Export PDF</button><button data-act="html">Export HTML</button><button data-act="word">Export Word</button></div>
+<nav><button data-tab="home" class="on">Home</button><button data-tab="insert">Insert</button><button data-tab="layout">Layout</button><button data-tab="file">File</button></nav></footer>
+<input type="file" id="openFile" accept=".pwdoc,.html,.htm,.txt" hidden><input type="file" id="imageFile" accept="image/*" hidden>
+<script src="js/page.js"></script><script src="js/paginate.js"></script><script src="js/history.js"></script><script src="js/format.js"></script><script src="js/table.js"></script><script src="js/files.js"></script><script src="js/app.js"></script>
+</body></html>
